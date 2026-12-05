@@ -1,0 +1,11 @@
+services:
+  dashboard:
+    build: .
+    image: aegis-portfolio:latest
+    command: ["dashboard"]
+    ports: ["8501:8501"]
+  api:
+    image: aegis-portfolio:latest
+    command: ["api"]
+    ports: ["8000:8000"]
+    depends_on: [dashboard]
